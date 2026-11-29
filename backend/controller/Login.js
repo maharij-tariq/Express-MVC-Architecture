@@ -11,6 +11,7 @@ export const loginData = async (req, res) => {
       res.status(404).json({ success: false, message: "User not found" });
     }
     const compare = await bcrypt.compare(password, user.password);
+    console.log('password:', password)
     if (!compare) {
       res.status(401).json({ success: false, message: "Invalid Credential" });
     }

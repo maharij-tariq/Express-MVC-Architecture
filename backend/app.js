@@ -12,7 +12,7 @@ const PORT = process.env.PORT;
 
 app.use(cors())
 app.use(express.json())
-app.use('/api/user',router)
+app.use('/',router)
 app.use('/api/product', productRoute)
 app.use('/cart',cartRouter)
 const startServer = async() =>{

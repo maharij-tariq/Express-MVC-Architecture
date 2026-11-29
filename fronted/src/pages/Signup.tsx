@@ -1,8 +1,10 @@
 import { useState } from "react";
 import api from "../api/axios";
 import axios from "axios";
+import { useNavigate } from "react-router";
 
 export function Signup() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -29,7 +31,8 @@ export function Signup() {
       })
       setTimeout(() => {
         setMesg("")
-      }, 2000);
+        navigate('/')
+      }, 1000);
     } catch (err) {
       if (axios.isAxiosError(err)) {
         setMesg(err.response?.data?.message || "Something went wrong!please try again");
@@ -38,7 +41,7 @@ export function Signup() {
       }
         setTimeout(() => {
         setMesg("")
-      }, 2000);
+      }, 3000);
     }
   };
 

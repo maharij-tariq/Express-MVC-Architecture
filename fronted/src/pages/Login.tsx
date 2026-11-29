@@ -17,13 +17,19 @@ const navigate = useNavigate();
         ...form,
         [e.target.name]:e.target.value
     })
+      
  }
  const handleSubmit = async(e:React.SubmitEvent<HTMLFormElement>)=>{
     e.preventDefault();
     try {
         const response = await api.post('/login',form)
         localStorage.setItem('token',response.data.token)
+        localStorage.setItem('userId',response.data.user.id)
         setMesg('Login Successfully')
+         setForm({
+        email: '',
+        password: '',
+      });
         setTimeout(() => {
             navigate('/')
         }, 2000);
