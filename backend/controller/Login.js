@@ -8,22 +8,25 @@ export const loginData = async (req, res) => {
     const { email, password } = req.body;
     const user = await userModel.findOne({ email });
     if (!user) {
-      res.status(404).json({ success: false, message: "User not found" });
+     return res.status(404).json({ success: false, message: "User not found" });
     }
     const compare = await bcrypt.compare(password, user.password);
     console.log('password:', password)
     if (!compare) {
-      res.status(401).json({ success: false, message: "Invalid Credential" });
+      return res.status(401).json({ success: false, message: "Invalid Credential" });
     }
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
+    const token = jwt.sign({ id: user._id,    role: user.role }, process.env.JWT_SECRET_KEY, {
       expiresIn: "15m",
     });
     res.status(201).json({ success: true, message: "Login Successfully",token:token ,user:{
         id:user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
     }
     });
+    const response = await api.post("/login", form);
+
   } catch (error) {
     res
       .status(500)

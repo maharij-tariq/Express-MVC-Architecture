@@ -6,6 +6,7 @@ import connectionDB from "./config/db.js";
 import router from './router/route.js';
 import productRoute from './router/productRoute.js'
 import cartRouter from './router/cartRouter.js';
+import AddressRouter from './router/AddressRouter.js'
 dotenv.config()
 const app = express();
 const PORT = process.env.PORT;
@@ -18,6 +19,7 @@ app.use(express.json())
 app.use('/',router)
 app.use('/api/product', productRoute)
 app.use('/cart',cartRouter)
+app.use('/address',AddressRouter)
 
 
     

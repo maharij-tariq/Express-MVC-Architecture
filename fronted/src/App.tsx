@@ -9,6 +9,8 @@ import  {ProductList}  from './admin/productlist';
 import  {Productedit}  from './admin/Productedit';
 import { Navbar } from './component/Navbar';
 import { Cart } from './pages/Cart';
+import { AdminRoute } from './component/AdminRoute';
+import {AdminDashboard} from './pages/AdminDashboard'
 
 function Layout(){
   return(
@@ -24,6 +26,15 @@ const router = createBrowserRouter([
     element: <Layout/>,
     children:[
    {path:'/',element:<Home/>},
+    {
+        element: <AdminRoute />,
+        children: [
+          {
+            path: "/admin",
+            element: <AdminDashboard />
+          }
+        ]
+      },
   {path:'/login',element:<Login/>},
   {path:'/signup',element: <Signup/>},
        { path: '/cart', element: <Cart /> },
