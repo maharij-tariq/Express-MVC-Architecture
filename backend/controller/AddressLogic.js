@@ -4,9 +4,6 @@ import AddressModel from "../model/Address.js";
 export const addressAdd = async(req,res)=>{
     try {
      const user = await AddressModel.create(req.body);
-     if(!user){
-        res.status(404).json({message:'User Not Found'})
-     }
      res.status(201).json({message:'Address save successfully',Address:user})
     } catch (error) {
     res.status(500).json({message: 'Server Error', Error: error.message})
@@ -16,7 +13,7 @@ export const addressAdd = async(req,res)=>{
 export const getAddress = async(req,res)=>{
     try {
        const userId = req.params.userId;
-    const  data = await AddressModel.findById(userId);
+    const  data = await AddressModel.findOne({userId: userId});
     if(!data){
         res.status(404).json({message:'User Not Found'})
     }

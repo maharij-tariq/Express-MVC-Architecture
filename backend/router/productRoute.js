@@ -5,7 +5,7 @@ import { deleteData, getData, getProductById, productcCreate, updateData } from 
 const router = express.Router()
 
 
-router.post('/add',protect, authorize("admin"), productcCreate);
+router.post('/add',protect, productcCreate);
 router.get('/', getData);
 router.get('/:id',protect, getProductById);
 router.put('/update/:id',protect, authorize("admin") ,updateData);

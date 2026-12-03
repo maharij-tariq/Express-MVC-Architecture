@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
+import { useNavigate } from "react-router";
 
 export const Cart = () => {
   const userId = localStorage.getItem("userId");
+  const navigate = useNavigate()
   const [cart, setCart] = useState({
     items: [],
   });
@@ -76,7 +78,7 @@ const totalCount = cart.items.reduce(
 
 ;
   return (
-    <div className="min-h-screen bg-gray-100 px-4 py-10">
+    <div className="min-h-screen bg-gray-100 px-4 py-10 flex flex-col jsutify-center items-center">
       <h1 className="text-3xl font-bold text-gray-800 mb-8 text-center">
         Your Cart
       </h1>
@@ -141,8 +143,14 @@ const totalCount = cart.items.reduce(
               </div>
             </div>
           ))}
-        </div>
+        </div>  
       )}
+       <button
+  onClick={() => navigate('/CheckAddress')}
+  className="bg-blue-600 hover:bg-blue-700 mt-3 text-white font-semibold px-6 py-3 rounded-lg shadow-md transition duration-300 hover:scale-105 active:scale-95"
+>
+  Proceed to Checkout →
+</button>
     </div>
   );
 };

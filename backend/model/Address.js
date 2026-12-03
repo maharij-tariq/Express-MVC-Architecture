@@ -8,6 +8,9 @@ const AddressSchema = new Schema({
     FullName:{
         type:String,
     }, 
+    phone:{
+        type: String,
+    },
     Address: {
         type:String
     },

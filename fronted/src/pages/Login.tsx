@@ -2,7 +2,12 @@ import { useState } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router";
 import axios from "axios";
-
+interface UserType {
+  email: string;
+  id: string;
+  name: string;
+  role: string;
+}
 export function Login() {
   const [form, setForm] = useState({
     email: "",
@@ -30,6 +35,7 @@ export function Login() {
         email: "",
         password: "",
       });
+       console.log("Login Response:", response.data);
       if (response.data.user.role === "admin") {
         navigate("/admin");
       } else {
