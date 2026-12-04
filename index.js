@@ -1,17 +1,15 @@
-const express = require("express");
-const app = express();
-const userRouter = require("./routes/routes");
-require('dotenv').config()
-const PORT = process.env.PORT
+import express from 'express'
+const app = express()
+import dotenv from 'dotenv'
+import router from './router/route.js'
+dotenv.config()
+app.set('view engine','ejs')
+const PORT = process.env.PORT;
 
-app.get("/", (req, res) => {
-  res.send("hello home page");
-});
+app.use('/',router)
+app.use('/student',router)
 
-app.use(express.json());
 
-app.use("/api", userRouter);
-
-app.listen(PORT, () => {
-  console.log(`server is listening on ${PORT}`);
-});
+app.listen(PORT,()=>{
+    console.log(`server is listening on ${PORT}`)
+})
