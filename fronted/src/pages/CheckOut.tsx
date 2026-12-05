@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
+import { useNavigate } from "react-router";
 interface AddressType {
   _id: string;
   FullName: string;
@@ -20,6 +21,7 @@ interface CartType {
   items: CartItem[];
 }
 const CheckOut = () => {
+  const navigate = useNavigate();
   const userId = localStorage.getItem("userId");
   const [address, setAddress] = useState<any>(null);
   const [cart, setCart] = useState<CartType>({
@@ -57,6 +59,7 @@ const CheckOut = () => {
       loadFunction();
     }
   }, [userId]);
+
   if (!cart) {
     return <div>Loading...</div>;
   }
@@ -64,6 +67,45 @@ const CheckOut = () => {
     (sum: number, i: any) => sum + i.quantity * i.productId.price,
     0,
   );
+ const handlePlaceOrder = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const orderData = {
+      userId,
+      items: cart.items.map((item: any) => ({
+        productId:
+          typeof item.productId === "object"
+            ? item.productId._id
+            : item.productId,
+        quantity: item.quantity,
+      })),
+      totalAmount: total,
+      address: address,
+      paymentMethod: "Cash on Delivery",
+    };
+
+    console.log("Sending Order Data:", orderData);
+
+    const response = await api.post("/order/add", orderData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    console.log("Order Response:", response.data);
+
+    if (response.data.success) {
+      alert("Order placed successfully!");
+      navigate("/my-orders");
+    }
+  } catch (error: any) {
+    console.log("Order Error:", error);
+    console.log("Backend Error:", error.response?.data);
+
+    alert(error.response?.data?.message || "Order failed");
+  }
+};
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6">
@@ -78,11 +120,15 @@ const CheckOut = () => {
               key={address._id}
               className="border border-gray-200 rounded-lg p-4 hover:border-blue-500 transition"
             >
-              <p className="font-semibold text-gray-800">FullName:{address.FullName}</p>
-              <p className="font-semibold text-gray-800">Phone:{address.phone}</p>
+              <p className="font-semibold text-gray-800">
+                FullName:{address.FullName}
+              </p>
+              <p className="font-semibold text-gray-800">
+                Phone:{address.phone}
+              </p>
               <p className="text-gray-600 mt-1">
-                Address:{address.Address}, City:{address.City}, State:{address.State} -{" "}
-                PinCode:{address.PinCode}
+                Address:{address.address}, City:{address.City}, State:
+                {address.State} - PinCode:{address.PinCode}
               </p>
             </div>
           )}
@@ -98,7 +144,10 @@ const CheckOut = () => {
             <span className="font-bold text-blue-600">Rs. ${total}</span>
           </p>
 
-          <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200">
+          <button
+            onClick={handlePlaceOrder}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200"
+          >
             Place Order (COD)
           </button>
         </div>

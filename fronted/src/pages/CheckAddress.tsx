@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router";
 export const CheckAddress = () => {
-const userId = localStorage.getItem("userId");
+  const userId = localStorage.getItem("userId");
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
@@ -31,12 +31,12 @@ const userId = localStorage.getItem("userId");
 
     try {
       setLoading(true);
-
+        console.log("Form Data:", form);
       const response = await api.post("/address/add", {
         ...form,
         userId,
       });
-      console.log('response:',response.data)
+      console.log("response:", response.data);
       if (response.data.Address) {
         alert("Address saved successfully!");
         navigate("/Checkout");

@@ -5,16 +5,16 @@ import api from "../api/axios";
 
 export const Navbar = () => {
   const navigate = useNavigate();
-  
+
   const [count, setCount] = useState(
-    Number(localStorage.getItem("cartCount")) || 0
+    Number(localStorage.getItem("cartCount")) || 0,
   );
   const userId = localStorage.getItem("userId");
   useEffect(() => {
     const updateCart = () => {
       setCount(Number(localStorage.getItem("cartCount")) || 0);
     };
-  updateCart()
+    updateCart();
     window.addEventListener("cartUpdated", updateCart);
 
     return () => {

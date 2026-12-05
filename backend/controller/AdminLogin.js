@@ -1,13 +1,13 @@
 
 import productModel from "../model/product.js";
-import userModel from "../model/model.js";
 import Order from "../model/AminDashborad.js";
+import Cart from "../model/Cart.js";
 
 export const getDashboardStats = async (req, res) => {
   try {
     const products = await productModel.countDocuments();
 
-    const users = await userModel.countDocuments();
+    const users = await Cart.countDocuments();
 
     const orders = await Order.countDocuments();
 

@@ -13,6 +13,7 @@ import { AdminRoute } from "./component/AdminRoute";
 import { AdminDashboard } from "./pages/AdminDashboard";
 import  CheckOut  from "./pages/CheckOut";
 import { CheckAddress } from "./pages/CheckAddress";
+import { MyOrder } from "./pages/MyOrder";
 
 function Layout() {
   return (
@@ -44,7 +45,8 @@ const router = createBrowserRouter([
       { path: "/api/product/add", element: <Addproduct /> },
       { path: "/api/product/edit/:id", element: <Productedit /> },
       {path: '/CheckAddress',element: <CheckAddress/>},
-      {path:'/Checkout',element:<CheckOut/>}
+      {path:'/Checkout',element:<CheckOut/>},
+      {path:'/my-orders',element : <MyOrder/>}
     ],
   },
 ]);

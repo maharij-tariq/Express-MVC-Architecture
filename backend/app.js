@@ -8,6 +8,7 @@ import productRoute from './router/productRoute.js'
 import cartRouter from './router/cartRouter.js';
 import AddressRouter from './router/AddressRouter.js'
 import adminRoutes from './router/adminRoute.js'
+import OrderRoute from './router/orderRouter.js'
 
 dotenv.config()
 const app = express();
@@ -26,6 +27,7 @@ app.use('/api/product', productRoute)
 app.use('/cart',cartRouter)
 app.use('/address',AddressRouter)
 app.use('/admin',adminRoutes)
+app.use('/order', OrderRoute)
 
 
     
