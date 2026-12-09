@@ -67,45 +67,46 @@ const CheckOut = () => {
     (sum: number, i: any) => sum + i.quantity * i.productId.price,
     0,
   );
- const handlePlaceOrder = async () => {
-  try {
-    const token = localStorage.getItem("token");
+  const handlePlaceOrder = async () => {
+    try {
+      const token = localStorage.getItem("token");
 
-    const orderData = {
-      userId,
-      items: cart.items.map((item: any) => ({
-        productId:
-          typeof item.productId === "object"
-            ? item.productId._id
-            : item.productId,
-        quantity: item.quantity,
-      })),
-      totalAmount: total,
-      address: address,
-      paymentMethod: "Cash on Delivery",
-    };
+      const orderData = {
+        userId,
+        items: cart.items.map((item: any) => ({
+          productId:
+            typeof item.productId === "object"
+              ? item.productId._id
+              : item.productId,
+          quantity: item.quantity,
+        })),
+        totalAmount: total,
+        address: address,
+        paymentMethod: "Cash on Delivery",
+      };
 
-    console.log("Sending Order Data:", orderData);
+      console.log("Sending Order Data:", orderData);
 
-    const response = await api.post("/order/add", orderData, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+      const response = await api.post("/order/add", orderData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success) {
+        await api.delete(`/cart/clear/${userId}`);
+        localStorage.setItem("cartCount", "0");
+        window.dispatchEvent(new Event("cartUpdated"));
+        setCart({ items: [] });
+        alert("Order placed successfully!");
+        navigate("/my-orders");
+      }
+    } catch (error: any) {
+      console.log("Order Error:", error);
+      console.log("Backend Error:", error.response?.data);
 
-    console.log("Order Response:", response.data);
-
-    if (response.data.success) {
-      alert("Order placed successfully!");
-      navigate("/my-orders");
+      alert(error.response?.data?.message || "Order failed");
     }
-  } catch (error: any) {
-    console.log("Order Error:", error);
-    console.log("Backend Error:", error.response?.data);
-
-    alert(error.response?.data?.message || "Order failed");
-  }
-};
+  };
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6">

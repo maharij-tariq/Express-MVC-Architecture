@@ -1,20 +1,24 @@
-
 import productModel from "../model/product.js";
-import Order from "../model/AminDashborad.js";
+import OrderModel from "../model/OrderFetch.js"; 
 import Cart from "../model/Cart.js";
 
 export const getDashboardStats = async (req, res) => {
   try {
     const products = await productModel.countDocuments();
 
-    const users = await Cart.countDocuments();
+    
+    const users = await Cart.distinct("userId").then(
+      (userIds) => userIds.length
+    );
 
-    const orders = await Order.countDocuments();
+    const orderdetails = await OrderModel.countDocuments({
+      orderStatus: { $ne: "Cancelled" },
+    });
 
-    const totalSales = await Order.aggregate([
+    const salesAgg = await OrderModel.aggregate([
       {
         $match: {
-          status: { $ne: "cancelled" },
+          orderStatus: { $ne: "Cancelled" },
         },
       },
       {
@@ -25,18 +29,20 @@ export const getDashboardStats = async (req, res) => {
       },
     ]);
 
-    res.status(200).json({
+    const totalSales = salesAgg[0]?.total || 0;
+
+    return res.status(200).json({
       success: true,
       stats: {
         products,
         users,
-        orders,
-        totalSales: totalSales[0]?.total || 0,
+        orderdetails,
+        totalSales,
       },
     });
-
   } catch (error) {
-    res.status(500).json({
+    console.error("Dashboard Stats Error:", error);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });

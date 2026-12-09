@@ -5,7 +5,7 @@ import api from "../api/axios";
 interface StatsType {
   products: number;
   users: number;
-  orders: number;
+  orderdetails: number;
   totalSales: number;
 }
 
@@ -13,7 +13,7 @@ export function AdminDashboard() {
   const [stats, setStats] = useState<StatsType>({
     products: 0,
     users: 0,
-    orders: 0,
+    orderdetails: 0,
     totalSales: 0,
   });
 
@@ -64,7 +64,7 @@ export function AdminDashboard() {
         <div className="bg-white p-6 rounded-xl shadow">
           <h2 className="text-lg font-semibold">Orders</h2>
           <p className="text-3xl font-bold mt-3 text-green-600">
-            {stats.orders}
+            {stats.orderdetails}
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function AdminDashboard() {
         <div className="bg-white p-6 rounded-xl shadow">
           <h2 className="text-lg font-semibold">Total Sales</h2>
           <p className="text-3xl font-bold mt-3 text-orange-600">
-            Rs. {stats.totalSales}
+            Rs. ${stats.totalSales}
           </p>
         </div>
 

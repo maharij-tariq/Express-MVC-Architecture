@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
@@ -73,6 +72,6 @@ const orderSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const OrderModel = mongoose.model("OrderDetail", orderSchema);
+const OrderModel = mongoose.model("OrderDetail", orderSchema, "orderdetails");
 
 export default OrderModel;
