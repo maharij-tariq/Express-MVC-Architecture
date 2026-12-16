@@ -9,6 +9,6 @@ router.post('/add',protect, addItemCart)
 router.post('/update',protect, updatedCart)
 router.post('/delete',protect, deleteCart)
 router.get('/:userId',protect, fetchCart)
-router.delete("/clear/:userId", clearCart)
+router.delete("/clear/:userId",protect, clearCart)
 
 export default router;

@@ -14,6 +14,7 @@ import { AdminDashboard } from "./pages/AdminDashboard";
 import  CheckOut  from "./pages/CheckOut";
 import { CheckAddress } from "./pages/CheckAddress";
 import { MyOrder } from "./pages/MyOrder";
+import TooManyRequests from "./pages/TwoManyRequest";
 
 function Layout() {
   return (
@@ -38,6 +39,7 @@ const router = createBrowserRouter([
         ],
       },
       { path: "/login", element: <Login /> },
+      {path:'/too-many-requests', element:<TooManyRequests/>},
       { path: "/signup", element: <Signup /> },
       { path: "/cart", element: <Cart /> },
       { path: "/product/:id", element: <ProductDetail /> },

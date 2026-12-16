@@ -15,10 +15,16 @@ export const loginData = async (req, res) => {
     if (!compare) {
       return res.status(401).json({ success: false, message: "Invalid Credential" });
     }
-    const token = jwt.sign({ id: user._id,    role: user.role }, process.env.JWT_SECRET_KEY, {
+    const token = jwt.sign({ id: user._id,    role: user.role },
+       process.env.JWT_SECRET_KEY, {
       expiresIn: "15m",
     });
-    res.status(201).json({ success: true, message: "Login Successfully",token:token ,user:{
+    res.cookie("token",token,{
+      httpOnly : true,
+      secure: true,
+      sameSite : "none",
+        maxAge: 15 * 60 * 1000,
+    }).status(201).json({ success: true, message: "Login Successfully",token:token ,user:{
         id:user._id,
         name: user.name,
         email: user.email,

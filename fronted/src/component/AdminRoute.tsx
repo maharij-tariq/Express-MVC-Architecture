@@ -1,15 +1,13 @@
 import { Navigate, Outlet } from "react-router";
 
 export function AdminRoute() {
-  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
   const role = localStorage.getItem("userRole");
-   console.log("Admin Token:", token);
+  console.log("Admin UserId:", userId);
   console.log("Admin Role:", role);
-
-  if (!token) {
+  if (!userId) {
     return <Navigate to="/login" replace />;
   }
-
   if (role !== "admin") {
     return <Navigate to="/" replace />;
   }

@@ -19,17 +19,10 @@ export function AdminDashboard() {
 
   const [loading, setLoading] = useState(true);
 
- useEffect(() => {
+useEffect(() => {
   const getStats = async () => {
     try {
-      const token = localStorage.getItem("adminToken");
-
-      const response = await api.get("/admin/dashboard-stats", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
+      const response = await api.get("/admin/dashboard-stats");
       setStats(response.data.stats);
     } catch (error) {
       console.log("Dashboard Error:", error);
@@ -37,9 +30,9 @@ export function AdminDashboard() {
       setLoading(false);
     }
   };
-
   getStats();
 }, []);
+
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">

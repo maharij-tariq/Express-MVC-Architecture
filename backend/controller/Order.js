@@ -12,7 +12,7 @@ export const createModel = async (req, res) => {
         City: address.City,
         State: address.State,
         PinCode: address.PinCode,
-      },paymentMethod,});
+      }, paymentMethod,});
     await order.save();
     res.status(201).json({
       success: true,

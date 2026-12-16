@@ -6,7 +6,7 @@ const router = express.Router()
 
 
 router.post('/add',protect, productcCreate);
-router.get('/', getData);
+router.get('/',protect, getData);
 router.get('/:id',protect, getProductById);
 router.put('/update/:id',protect, authorize("admin") ,updateData);
 router.delete('/delete/:id',protect, authorize("admin"),deleteData);
